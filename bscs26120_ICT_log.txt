@@ -1,0 +1,141 @@
+Task 1: Make your GitHub repository
+
+What I did: I logged in to github.com. selected a new repository. I checked the README box. Hit create.
+
+Settings: repository name = 26120_ICT_project
+
+Problems and fixes: Nothing went wrong.
+
+Result: The repository is set up. I will put my files here at the end.
+
+Task 2: Make a text file for API keys
+
+What I did: I made a text file on my computer named api_keys.txt so all my keys stay in one spot.
+
+Settings: file name = api_keys.txt 
+
+Problems and fixes: Nothing went wrong.
+
+Result: The file is made. 
+
+Task 3: Groq account and API key
+
+What I did: I went to console.groq.com. Signed up. I opened API Keys, hit Create API Key and copied the key fast because it shows once. I pasted it into api_keys.txt as GROQ_API_KEY.
+
+Settings: free plan
+
+Problems and fixes: At first it said I could not use it since I was not logged in, so my friend made an account and gave me the login. I had a lot of trouble signing in. The login worked one time,. After that it kept throwing an error on the email and the limit filled up. I tried my email and a few other emails, but the same error came back. Then I made an account with a new email, made the API key again and used it. After that it worked every time.
+
+Result: I got my Groq key. It works.
+
+Task 4: Pinecone account and API key
+
+What I did: I went to app.pinecone.io, signed up on the plan, opened API Keys and copied the key. I pasted it into api_keys.txt as PINECONE_API_KEY.
+
+Settings: free plan
+s
+Problems and fixes: Nothing went wrong.
+
+Result: I got my Pinecone key.
+
+Task 5: Cloudflare account, Account ID and API token
+
+What I did: I signed up on dash.cloudflare.com. Verified my email. I went to Workers AI, clicked Use REST API and made an API token. I copied the token and my Account ID into api_keys.txt. Then I looked at the Text Embeddings models. Picked the one from the lab.
+
+Settings: model = @cf/baai/bge-en-v1.5.
+Problems and fixes: I faced a lot of issues at this stage. I had to create a new cloud flare account just after one use . In order to get 
+three results , i had to make three cloud flare accounts
+
+Result: I got my Account ID.
+
+Task 6: Open the notebook and set up the connections
+
+What I did: I uploaded PDF_Chatbot.ipynb to Colab. Saved a copy in Drive as 26120_ICT_Lab13.ipynb. I read all 5 sections.
+
+Settings: model name in API_URL checked = @cf/baai/bge-en-v1.5, index name = 26120-chunk500
+
+Problems and fixes: Nothing went wrong.
+
+Result: The notebook is ready to run.
+
+Task 7: Pass the PDF and create embeddings
+
+What I did: I ran the install and import cells. I uploaded the PDF. Got "Text extracted successfully". I ran the chunking cell, the cell that makes the index and the cell that uploads the chunks.
+
+Settings: chunk_size=500, chunk_overlap=50, index = 26120-chunk500, embedding size = 1024
+
+Problems and fixes: Nothing went wrong.
+
+Result: 1253 chunks created and stored in Pinecone.
+
+Task 8: Write your system prompt
+
+What I did: I replaced the reminder text in section 4 with my own system prompt, using the 4 ingredients (role and goal, context, format and audience, example). Then I ran the section 4 cell.
+
+Settings: my system prompt is below
+
+""" never wirte in points from the PDF" use only source of pdf and just read the user question and read all chunk but most read 5 chunk and explain every thing of thiis topic and give answer in thiss form mean fristly explain defination and example and remaining all material and but when question is out of pdf so its only say "sorry ! i am not give the answer because My data base is desgin for specfic data" and when question is in the pdf so only give answer used pervious format and never say "i give answer according to reduired data base or pdf " just start form defination and highlight the main point and write in heading form and (at the end says" thanks for ask the question and how can i help you of this topic") these are only say when question are inside the dataset or pdf and give answer in short form
+
+"""
+
+Problems and fixes: Nothing went wrong.
+
+Result: The chatbot now answers in one fixed format: definition, example, then the other points under headings, in form. If the question is not in the PDF, it only gives the message.
+
+Task 9: Create three indexes with different chunk settings
+
+What I did: I made 3 setups. For A and C I changed chunk_size and chunk_overlap, ran the chunking cell, changed the index name in both places, made the index and uploaded the chunks. Then I checked Pinecone to see all three indexes.
+
+Settings:
+
+A: chunk_size=200, overlap=20, index=26120-chunk200, chunks=3288
+
+B: chunk_size=500, overlap=50, index=26120-chunk500, chunks=1253
+
+C: chunk_size=1000, index=26120-chunk1000, chunks=638
+
+Problems and fixes: Nothing went wrong.
+
+Result: All three indexes show in my Pinecone dashboard.
+
+Task 10: Test all three indexes with the question
+
+What I did: For each setup I set index = pc.Index("...") to that index, ran section 4 and section 5. Asked the same question in a fresh chat. I pasted all three answers in my report.
+
+Settings: question = what is deep learning,
+
+Problems and fixes: Nothing went wrong.
+
+Result: in  report file
+
+Best setup = The 500/50 answer. It gave the definition and an example, many uses of deep learning and why it is important. The 200/20 answer explained how it works but gave few uses. The 1000/100 answer covered points, but each one was short and not very clear.
+
+Task 11: Clean your notebook before sharing
+
+What I did: I swapped my keys in the notebook for the placeholder names and checked that no cell output shows a key. I downloaded the notebook as.ipynb.
+
+Settings: YOUR_PINECONE_API_KEY, YOUR_GROQ_API_KEY, YOUR_CLOUDFLARE_API_TOKEN, YOUR_CLOUDFLARE_ACCOUNT_ID
+
+Problems and fixes: Nothing went wrong.
+
+Result: The notebook has no keys.
+
+Task 12: Keep a log file
+
+What I did: I wrote this log file with an entry for each task, including the Groq, Cloudflare, Pinecone and GitHub work, my system prompt, the three chunk setups and the test results.
+
+Settings: file name = 26120_ICT_log.txt, no API keys inside
+
+Problems and fixes: Nothing went wrong.
+
+Result: Log file done.
+
+Task 13: Push your work to GitHub
+
+What I did: I uploaded 3 files to my repository 26120_ICT_project: the notebook 26120_ICT_Lab13.ipynb, the report PDF 26120_ICT_Lab13_Report.pdf and this log file. I opened the notebook on GitHub. Scrolled through to check no key is visible. I did not upload api_keys.txt.
+
+Settings: repository = 26120_ICT_project
+
+Problems and fixes: Nothing went wrong.
+
+Result: All 3 files are in the repository.
