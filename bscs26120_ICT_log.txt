@@ -142,7 +142,7 @@ Settings: repository = 26120_ICT_project
 Problems and fixes: Nothing went wrong.
 
 Result: All 3 files are in the repository.
-----------------------------------phase 2------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------phase 2---------------------------------------------------------------------------------------------------------------------------------------------
 Task 1: Clone your repo
 Opened my project folder (BSCS12026_ICT_project) in VS Code and opened the terminal with Ctrl+`.
 Problem faced: no problem faced.
@@ -210,3 +210,186 @@ Problem faced: no problem faced.
 Task 13: Push to GitHub
 Checked git status (.env and .venv not shown), then ran git add ., git commit, and git push origin main.
 Problem faced: no problem faced.
+
+
+----------------------------------------- Phase 3 -----------------------------------------
+
+## Lab 15: Designing Your Frontend and Going Live
+
+### Task 1: Open your project
+
+What I did: I opened Antigravity and selected my GitHub project folder `26120_ICT_project` as the workspace. I started my backend server using the same command from Lab 14 and opened the current chatbot page in my browser to see its old design.
+
+Settings: Project folder = 26120_ICT_project, local URL = http://127.0.0.1:8000
+
+Problems and fixes: (Write here if you faced any problem.)
+
+Result: My project opened successfully, and I was ready to design the frontend.
+
+### Task 2: Design the frontend with Antigravity
+
+What I did: I wrote a prompt for the Antigravity AI agent and asked it to create a clean, modern and attractive frontend for my PDF Chatbot. I asked it to keep HTML, CSS and JavaScript in separate files.
+
+Settings:
+- HTML file = index.html
+- CSS file = style.css
+- JavaScript file = script.js
+- Folder = public
+
+Problems and fixes: (Write here if you faced any problem.)
+
+Result: Antigravity created the three frontend files inside the public folder.
+
+### Task 3: Review the changes
+
+What I did: I checked the changes suggested by Antigravity before accepting them. I made sure that it only created or changed files inside the public folder. I also checked that no backend files were changed.
+
+Settings: Files checked = index.html, style.css and script.js
+
+Problems and fixes: If Antigravity suggested changing any file outside public, I rejected that change.
+
+Result: The frontend files were created separately, and my backend files remained unchanged.
+
+### Task 4: Improve the frontend design
+
+What I did: I ran my chatbot and checked its appearance. I asked Antigravity to improve the design one change at a time. I also edited at least three things myself in the HTML, CSS or JavaScript files to understand how the frontend works.
+
+Settings: Files edited = index.html, style.css and script.js
+
+Problems and fixes: (Write the actual design problems you faced and how you fixed them.)
+
+Result: My chatbot frontend was improved, and I learned how to make changes to its design myself.
+
+### Task 5: Test the chatbot locally
+
+What I did: I started my backend server and opened http://127.0.0.1:8000 in my browser. I refreshed the page using Ctrl+Shift+R. I checked the colours, fonts, layout and chatbot functionality. I also sent questions to check whether the chatbot was giving answers.
+
+Settings: Local testing URL = http://127.0.0.1:8000
+
+Problems and fixes: (Write here if the design or chatbot did not work correctly and how you fixed it.)
+
+Result: (Write whether the frontend appeared correctly and whether the chatbot answered questions successfully.)
+
+### Task 6: Check Git changes
+
+What I did: I opened the VS Code terminal and ran git status to check which files had been changed. I made sure that only the files inside the public folder were changed.
+
+Settings: Command = git status
+
+Problems and fixes: If any file outside public was changed, I restored it before continuing.
+
+Result: Only the required frontend files were ready to upload to GitHub. My .env and .venv files were not included.
+
+### Task 7: Push the frontend to GitHub
+
+What I did: I added the public folder, created a commit and pushed my changes to GitHub.
+
+Settings:
+- Repository = 26120_ICT_project
+- Commit message = Lab 15: frontend design
+
+Commands used:
+
+git add public/
+git commit -m "Lab 15: frontend design"
+git push
+
+Problems and fixes: (Write here if you faced any GitHub problem.)
+
+Result: My frontend files were uploaded successfully to my GitHub repository.
+
+### Task 8: Check the GitHub repository
+
+What I did: I opened my GitHub repository and checked that the public folder contained index.html, style.css and script.js. I also checked that main.py and requirements.txt were present in the root folder.
+
+Settings: Repository = 26120_ICT_project
+
+Problems and fixes: (Write here if you faced any problem.)
+
+Result: My repository was ready for deployment on Vercel.
+
+### Task 9: Create a Vercel account
+
+What I did: I opened vercel.com and created an account using Continue with GitHub. I authorized Vercel to access my GitHub account.
+
+Settings: Plan = Hobby (Free)
+
+Problems and fixes: (Write here if you faced any account or permission problem.)
+
+Result: My Vercel account was created and connected to GitHub.
+
+### Task 10: Import my GitHub repository
+
+What I did: I opened my Vercel dashboard, selected Add New and then Project. I searched for my repository 26120_ICT_project and imported it.
+
+Settings: Repository = 26120_ICT_project
+
+Problems and fixes: (Write here if your repository was not visible and how you fixed its permissions.)
+
+Result: My GitHub repository was imported into Vercel.
+
+### Task 11: Configure the Vercel project
+
+What I did: I checked the project settings before deployment. I selected the FastAPI framework preset and kept the root directory as the main project folder.
+
+Settings:
+- Project name = (Your Vercel project name)
+- Framework preset = FastAPI
+- Root directory = ./
+- Build settings = Default
+
+Problems and fixes: (Write here if you faced any configuration problem.)
+
+Result: My project settings were ready for deployment.
+
+### Task 12: Add environment variables
+
+What I did: I opened the Environment Variables section in Vercel and added all five required environment variables. I copied their values from my local .env file without quotation marks.
+
+Settings:
+1. GROQ_API_KEY
+2. PINECONE_API_KEY
+3. INDEX_NAME
+4. CLOUDFLARE_ACCOUNT_ID
+5. CLOUDFLARE_API_TOKEN
+
+Problems and fixes: (Write here if you entered any incorrect name or value and how you fixed it.)
+
+Result: All five environment variables were added to Vercel.
+
+### Task 13: Deploy the project
+
+What I did: I clicked the Deploy button and waited for Vercel to build and deploy my project. After deployment, I opened the live website using the link provided by Vercel.
+
+Settings: Hosting platform = Vercel, plan = Hobby
+
+Problems and fixes: (Write here if the deployment failed and how you fixed it.)
+
+Result: (Write whether your project was deployed successfully and add your live website link.)
+
+### Task 14: Test the live chatbot
+
+What I did: I opened my deployed website and tested the chatbot by asking questions from my project. I also asked a follow-up question to check whether it could continue the conversation.
+
+Settings: Testing platform = Vercel live website
+
+Problems and fixes: (Write here if you faced any problem.)
+
+Result: (Write whether the chatbot answered correctly. Also mention what happened when you asked a follow-up question.)
+
+Note: Sometimes the chatbot may not remember earlier messages after a period of inactivity because server memory on Vercel is not permanent.
+
+### Task 15: Final submission
+
+What I did: I prepared my final submission. I updated my lab log by writing what I asked Antigravity, what I changed myself, what problems I faced and how I fixed them. I also updated my AI usage report for Labs 13, 14 and 15. Finally, I checked my GitHub repository and live Vercel website.
+
+Settings:
+- GitHub repository = 26120_ICT_project
+- Live website = (Paste your Vercel link)
+- Screenshot = Live chatbot answering a question
+
+Problems and fixes: (Write here if you faced any submission problem.)
+
+Result: My Lab 15 work was completed, and I was ready to submit my GitHub repository link, live Vercel link and chatbot screenshot.
+
+----------------------------------------- End of Lab 15 -----------------------------------------
