@@ -1,73 +1,252 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDF Chatbot</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
-    #chat { border: 1px solid #ccc; height: 400px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
-    .msg { margin: 8px 0; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; }
-    .user { background: #d9ecff; text-align: right; }
-    .bot { background: #f0f0f0; }
-    #row { display: flex; gap: 8px; }
-    #input { flex: 1; padding: 8px; }
-    button { padding: 8px 16px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuMind AI — PDF Chatbot</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <h2>PDF Chatbot</h2>
-  <div id="chat"></div>
-  <div id="row">
-    <input id="input" placeholder="Ask a question about the PDF...">
-    <button id="send">Send</button>
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile backdrop overlay -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Chat history and controls">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M9 14l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">DocuMind</span>
+            <span class="brand-tag">PDF AI Assistant</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="icon-btn sidebar-close-btn"
+          id="sidebar-close-btn"
+          aria-label="Close sidebar"
+          title="Close sidebar"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-action">
+        <button type="button" class="new-chat-btn" id="new-chat-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New Chat</span>
+        </button>
+      </div>
+
+      <div class="history-section">
+        <div class="history-header">
+          <span class="history-label">Recent Chats</span>
+          <button
+            type="button"
+            class="clear-history-btn"
+            id="clear-history-btn"
+            title="Clear all saved chats"
+          >
+            Clear all
+          </button>
+        </div>
+        <ul class="history-list" id="history-list" aria-label="Saved conversations"></ul>
+        <p class="history-empty" id="history-empty">No saved conversations yet. Start asking questions to build your history.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="connection-status" title="Configured backend endpoint">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text" id="connection-status-text">Endpoint: /chat</span>
+        </div>
+        <button
+          type="button"
+          class="icon-btn theme-toggle-btn"
+          id="theme-toggle-btn"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-credit">
+        Made by <span class="credit-author">AnasRamzan</span>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="main-workspace">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button
+            type="button"
+            class="icon-btn sidebar-toggle-btn"
+            id="sidebar-toggle-btn"
+            aria-label="Toggle chat history sidebar"
+            title="Toggle sidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </button>
+          <div class="chat-heading">
+            <h1 class="chat-title" id="chat-title">New Conversation</h1>
+            <span class="session-badge" id="session-badge" title="Active session ID sent to backend">Session: default</span>
+          </div>
+        </div>
+
+        <div class="top-bar-right">
+          <button type="button" class="top-new-chat-btn" id="top-new-chat-btn" title="Start a new chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>New Chat</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Conversation Area -->
+      <section class="chat-viewport" id="chat-viewport" aria-live="polite">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcome-screen">
+          <div class="welcome-orb" aria-hidden="true">
+            <div class="welcome-orb-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path>
+            </svg>
+          </div>
+          <span class="welcome-pill">PDF Knowledge Assistant</span>
+          <h2 class="welcome-heading">What would you like to learn from your PDF?</h2>
+          <p class="welcome-subtitle">
+            Ask questions in natural language. I retrieve the most relevant knowledge from your indexed document and craft clear, structured answers while keeping context across your chat session.
+          </p>
+
+          <div class="suggestion-grid" id="suggestion-grid">
+            <button type="button" class="suggestion-card" data-prompt="Give me a clear overview of the main topics covered in the document.">
+              <span class="suggestion-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </span>
+              <span class="suggestion-content">
+                <strong class="suggestion-title">Document Overview</strong>
+                <span class="suggestion-desc">Summarize the core topics and ideas</span>
+              </span>
+            </button>
+
+            <button type="button" class="suggestion-card" data-prompt="Explain a key concept from the material with a simple definition and example.">
+              <span class="suggestion-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </span>
+              <span class="suggestion-content">
+                <strong class="suggestion-title">Concept &amp; Example</strong>
+                <span class="suggestion-desc">Get a structured definition with examples</span>
+              </span>
+            </button>
+
+            <button type="button" class="suggestion-card" data-prompt="What are the most important foundational terms I should understand first?">
+              <span class="suggestion-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </span>
+              <span class="suggestion-content">
+                <strong class="suggestion-title">Key Terminology</strong>
+                <span class="suggestion-desc">Highlight essential definitions to start with</span>
+              </span>
+            </button>
+
+            <button type="button" class="suggestion-card" data-prompt="How do the core ideas in this topic connect together in practice?">
+              <span class="suggestion-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <span class="suggestion-content">
+                <strong class="suggestion-title">Practical Flow</strong>
+                <span class="suggestion-desc">See how concepts apply step by step</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container" id="messages-container" hidden></div>
+      </section>
+
+      <!-- Composer Area -->
+      <footer class="composer-area">
+        <form class="composer-form" id="composer-form" novalidate>
+          <div class="composer-box">
+            <label for="message-input" class="sr-only">Ask a question about the PDF</label>
+            <textarea
+              id="message-input"
+              class="message-input"
+              rows="1"
+              placeholder="Ask a question about your PDF..."
+              autocomplete="off"
+              maxlength="4000"
+            ></textarea>
+            <button
+              type="submit"
+              class="send-btn"
+              id="send-btn"
+              aria-label="Send message"
+              title="Send message"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+          <div class="composer-meta">
+            <span class="composer-hint">Press <kbd>Enter</kbd> to send &middot; <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</span>
+            <span class="composer-note">Connected to <code>POST /chat</code></span>
+          </div>
+        </form>
+        <div class="page-footer">
+          Made with <span class="footer-heart" aria-hidden="true">❤️</span> by <span class="credit-author">AnasRamzan</span>
+        </div>
+      </footer>
+    </main>
   </div>
-
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("input");
-    const button = document.getElementById("send");
-
-    // One id per page load = one chat. Refreshing the page starts a new chat.
-    const sessionId = crypto.randomUUID();
-
-    function addMessage(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
-
-    async function send() {
-      const message = input.value.trim();
-      if (!message) return;
-
-      addMessage(message, "user");
-      input.value = "";
-      button.disabled = true;
-      const reply = addMessage("Thinking...", "bot");
-
-      try {
-        const response = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: message, session_id: sessionId })
-        });
-        if (!response.ok) throw new Error("Server error " + response.status);
-        const data = await response.json();
-        reply.textContent = data.answer;
-      } catch (error) {
-        reply.textContent = "Error: " + error.message;
-      }
-
-      button.disabled = false;
-      input.focus();
-    }
-
-    button.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-  </script>
+  <script src="/script.js"></script>
 </body>
 </html>
